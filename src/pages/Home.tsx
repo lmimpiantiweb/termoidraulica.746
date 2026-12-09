@@ -103,12 +103,12 @@ const Home = () => {
                     <div className="row-start-1 col-start-1 self-end z-10 bg-ivory border-t border-rule md:border-0 md:bg-transparent px-5 pt-[22px] pb-5 md:p-0 md:col-span-7 md:row-start-2 flex flex-col gap-3 md:gap-8">
                         <Eyebrow>Termoidraulica · Torino<span className="hidden md:inline"> e provincia</span></Eyebrow>
                         <h1 className="font-serif font-normal text-[38px] md:text-[56px] lg:text-[80px] leading-none tracking-[-0.015em]">
-                            Idraulico a Torino: sicurezza e tranquillità a portata di casa.
+                            Idraulico a Torino: pronto intervento, caldaie e bagni
                         </h1>
                     </div>
                     <div className="px-1 md:px-0 pt-4 md:pt-8 md:col-span-7 md:row-start-3 flex flex-col gap-[18px] md:gap-8">
                         <p className="text-base md:text-xl leading-relaxed text-mute max-w-[560px]">
-                            Interventi rapidi a <strong className="text-primary font-semibold">Torino e provincia</strong>. Professionalità e soluzioni su misura per il tuo comfort.
+                            Termoidraulica e ristrutturazione bagni a domicilio, a <strong className="text-primary font-semibold">Torino e provincia</strong>. Professionalità e soluzioni su misura per il tuo comfort.
                         </p>
                         <div className="grid grid-cols-2 gap-2 md:flex md:items-center md:gap-7">
                             <a href={`tel:${COMPANY.phone}`} className="h-[50px] md:h-auto md:px-7 md:py-[18px] flex items-center justify-center gap-2 bg-primary text-white rounded-full text-[15px] md:text-base font-semibold hover:bg-slate-800 transition-colors">
