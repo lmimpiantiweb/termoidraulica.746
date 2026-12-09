@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Flame, Snowflake, Droplets, ArrowRight, Siren } from 'lucide-react';
+import { MapPin, Flame, Snowflake, Droplets, ArrowRight, Siren } from 'lucide-react';
 import SEO from '../components/SEO';
+import { PageHeader, SectionTitle, CallBand } from '../components/ui';
 import { COMPANY, OPENING_HOURS_TEXT, SERVED_ZONES, breadcrumb } from '../site';
 
 const PATH = '/zone-servite';
@@ -15,11 +16,11 @@ const servizi = [
 
 const ZoneList = ({ title, items }: { title: string; items: string[] }) => (
     <div>
-        <h3 className="text-xl font-bold text-slate-900 mb-4">{title}</h3>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+        <h3 className="text-[13px] tracking-[0.08em] uppercase font-semibold text-mute mb-3">{title}</h3>
+        <ul className="flex flex-col gap-2">
             {items.map((z) => (
-                <li key={z} className="flex items-center gap-2 text-slate-700">
-                    <MapPin className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" /> {z}
+                <li key={z} className="text-base">
+                    <span aria-hidden="true">— </span>{z}
                 </li>
             ))}
         </ul>
@@ -33,7 +34,7 @@ const Zones = () => {
     const hasList = quartieri.length > 0 || comuni.length > 0;
 
     return (
-        <div className="pt-20">
+        <div>
             <SEO
                 title="Zone servite a Torino | Idraulico L.M. Impianti"
                 description="Le zone di Torino in cui L.M. Impianti S.r.l.s. interviene a domicilio per pronto intervento idraulico, caldaie, climatizzatori e bagni."
@@ -41,34 +42,31 @@ const Zones = () => {
                 structuredData={breadcrumb('Zone servite', PATH)}
             />
 
-            <div className="bg-slate-900 py-12 md:py-20 text-center">
-                <div className="container mx-auto px-4">
-                    <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">Zone servite a Torino</h1>
-                    <p className="text-slate-300 text-lg max-w-2xl mx-auto">
-                        {COMPANY.legalName} non ha un negozio: lavoriamo a domicilio, direttamente a casa o in ufficio dai nostri clienti.
-                    </p>
-                </div>
-            </div>
+            <PageHeader eyebrow="Zone servite" title="Zone servite a Torino">
+                <p>{COMPANY.legalName} non ha un negozio: lavoriamo a domicilio, direttamente a casa o in ufficio dai nostri clienti.</p>
+            </PageHeader>
 
-            <div className="container mx-auto px-4 py-12 md:py-16 max-w-5xl space-y-16">
-                <section>
-                    <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Dove interveniamo</h2>
-                    <p className="text-slate-600 text-lg mb-8">
-                        Interveniamo a <strong>Torino</strong>
-                        {hasList ? ' e nelle zone elencate qui sotto.' : '.'} Se non sei sicuro che la tua zona sia coperta, chiamaci al{' '}
-                        <a href={`tel:${COMPANY.phone}`} className="text-secondary font-semibold underline">{COMPANY.phoneDisplay}</a>.
-                    </p>
-                    {hasList && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-100">
-                            {quartieri.length > 0 && <ZoneList title="Quartieri di Torino" items={quartieri} />}
-                            {comuni.length > 0 && <ZoneList title="Comuni vicini" items={comuni} />}
-                        </div>
-                    )}
+            <div className="wrap space-y-16 md:space-y-24">
+                <section className="border-t border-rule pt-10 md:pt-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+                    <SectionTitle className="md:col-span-5">Dove interveniamo</SectionTitle>
+                    <div className="md:col-start-7 md:col-span-6 flex flex-col gap-8">
+                        <p className="text-mute text-base md:text-lg leading-relaxed">
+                            Interveniamo a <strong className="text-primary">Torino</strong>
+                            {hasList ? ' e nelle zone elencate qui sotto.' : '.'} Se non sei sicuro che la tua zona sia coperta, chiamaci al{' '}
+                            <a href={`tel:${COMPANY.phone}`} className="text-primary font-semibold underline underline-offset-4 whitespace-nowrap">{COMPANY.phoneDisplay}</a>.
+                        </p>
+                        {hasList && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                                {quartieri.length > 0 && <ZoneList title="Quartieri di Torino" items={quartieri} />}
+                                {comuni.length > 0 && <ZoneList title="Comuni vicini" items={comuni} />}
+                            </div>
+                        )}
+                    </div>
                 </section>
 
                 <section>
-                    <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Mappa</h2>
-                    <div className="rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3] md:aspect-[16/9] flex items-center justify-center">
+                    <SectionTitle className="mb-6 md:mb-8">Mappa</SectionTitle>
+                    <div className="border border-rule bg-white aspect-[4/3] md:aspect-[16/9] flex items-center justify-center">
                         {showMap ? (
                             <iframe
                                 title="Mappa di Torino"
@@ -79,9 +77,9 @@ const Zones = () => {
                             />
                         ) : (
                             <div className="text-center p-6">
-                                <MapPin className="w-10 h-10 text-secondary mx-auto mb-4" aria-hidden="true" />
-                                <p className="text-slate-600 mb-4 max-w-md">La mappa è fornita da Google Maps: caricandola, Google può impostare dei cookie.</p>
-                                <button type="button" onClick={() => setShowMap(true)} className="px-6 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors">
+                                <MapPin className="w-8 h-8 mx-auto mb-4" aria-hidden="true" />
+                                <p className="text-mute mb-5 max-w-md">La mappa è fornita da Google Maps: caricandola, Google può impostare dei cookie.</p>
+                                <button type="button" onClick={() => setShowMap(true)} className="btn btn-dark">
                                     Mostra la mappa
                                 </button>
                             </div>
@@ -89,33 +87,21 @@ const Zones = () => {
                     </div>
                 </section>
 
-                <section>
-                    <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-6">Cosa facciamo in queste zone</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+                    <SectionTitle className="md:col-span-5">Cosa facciamo in queste zone</SectionTitle>
+                    <div className="md:col-start-7 md:col-span-6 border-b border-rule">
                         {servizi.map((s) => (
-                            <Link key={s.to} to={s.to} className="flex items-center justify-between gap-3 bg-white rounded-2xl p-5 border border-slate-100 shadow-sm font-bold text-slate-900 hover:border-secondary transition-colors">
+                            <Link key={s.to} to={s.to} className="flex items-center justify-between gap-3 py-5 border-t border-rule font-semibold text-base md:text-lg hover:underline underline-offset-4">
                                 <span className="flex items-center gap-3">
-                                    <s.icon className="w-5 h-5 text-secondary" aria-hidden="true" /> {s.label}
+                                    <s.icon className="w-5 h-5 text-mute" aria-hidden="true" /> {s.label}
                                 </span>
-                                <ArrowRight className="w-5 h-5 text-slate-400" aria-hidden="true" />
+                                <ArrowRight className="w-5 h-5" aria-hidden="true" />
                             </Link>
                         ))}
                     </div>
                 </section>
-
-                <section className="bg-slate-900 text-white rounded-3xl p-6 md:p-10 text-center">
-                    <h2 className="text-2xl md:text-3xl font-bold mb-3">Ti serve un idraulico a Torino?</h2>
-                    <p className="text-slate-300 mb-6">Siamo operativi {OPENING_HOURS_TEXT}.</p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href={`tel:${COMPANY.phone}`} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-white rounded-xl font-bold hover:bg-secondary/90 transition-colors">
-                            <Phone className="w-5 h-5" aria-hidden="true" /> Chiama ora
-                        </a>
-                        <Link to="/preventivo" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white rounded-xl font-bold hover:bg-white/20 transition-colors">
-                            Richiedi preventivo <ArrowRight className="w-5 h-5" aria-hidden="true" />
-                        </Link>
-                    </div>
-                </section>
             </div>
+            <CallBand title="Ti serve un idraulico a Torino?" text={`Siamo operativi ${OPENING_HOURS_TEXT}.`} />
         </div>
     );
 };

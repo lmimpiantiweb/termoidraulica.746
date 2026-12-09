@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-white text-slate-900 font-sans antialiased;
+    @apply bg-ivory text-primary font-sans antialiased;
   }
 
   /* Contorno ben visibile quando si naviga con la tastiera */
@@ -20,7 +20,31 @@
 }
 
 .glass-nav {
-  @apply bg-white/80 backdrop-blur-md border-b border-slate-100;
+  @apply bg-ivory/90 backdrop-blur-md border-b border-rule;
+}
+
+/* Larghezza e margini comuni a menu, pagine e footer */
+.wrap {
+  @apply w-full max-w-[1280px] mx-auto px-5 md:px-10 lg:px-[72px];
+}
+
+/* Pulsanti arrotondati */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-semibold text-[15px] md:text-base transition-colors;
+}
+.btn-dark {
+  @apply bg-primary text-white hover:bg-slate-800;
+}
+.btn-line {
+  @apply border border-primary text-primary hover:bg-white;
+}
+.btn-wa {
+  @apply bg-green-700 text-white hover:bg-green-800;
+}
+
+/* Riquadro bianco con bordo sottile */
+.card {
+  @apply bg-white border border-rule;
 }
 
 .section-padding {
@@ -32,7 +56,7 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-slate-50;
+  @apply bg-ivory;
 }
 ::-webkit-scrollbar-thumb {
   @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;

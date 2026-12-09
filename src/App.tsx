@@ -36,7 +36,7 @@ export function AppContent() {
     // reducedMotion="user": se il dispositivo chiede meno animazioni, framer-motion le disattiva.
     <MotionConfig reducedMotion="user">
     {/* pb-16 su mobile lascia spazio alla barra fissa Chiama/WhatsApp */}
-    <div className="min-h-screen flex flex-col bg-slate-50 pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-ivory text-primary pb-16 md:pb-0">
       <ScrollToTop />
       <Navbar />
       <main className="flex-grow">
