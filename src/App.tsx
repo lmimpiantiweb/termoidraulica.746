@@ -11,6 +11,8 @@ import Quote from './pages/Quote';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
+import Emergency from './pages/Emergency';
+import Zones from './pages/Zones';
 
 // A ogni cambio pagina torna in cima; se il link ha un'ancora (es. /servizi#climatizzazione) scorre a quella sezione.
 const ScrollToTop = () => {
@@ -44,6 +46,8 @@ export function AppContent() {
           <Route path="/preventivo" element={<Quote />} />
           <Route path="/contatti" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/pronto-intervento-idraulico-torino" element={<Emergency />} />
+          <Route path="/zone-servite" element={<Zones />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

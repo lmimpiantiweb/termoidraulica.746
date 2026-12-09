@@ -5,7 +5,7 @@ import { StaticRouter } from 'react-router'
 import { HelmetProvider, type HelmetServerState } from 'react-helmet-async'
 import { AppContent } from './App'
 
-export const routes = ['/', '/servizi', '/preventivo', '/contatti', '/privacy']
+export const routes = ['/', '/servizi', '/preventivo', '/contatti', '/privacy', '/pronto-intervento-idraulico-torino', '/zone-servite']
 
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {}

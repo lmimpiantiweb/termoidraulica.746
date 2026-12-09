@@ -66,3 +66,26 @@ export const businessStructuredData = {
     })),
     sameAs: [COMPANY.linkedin],
 };
+
+// Zone servite: quartieri di Torino e comuni vicini, mostrati nella pagina /zone-servite.
+// TODO (Luca): inserire l'elenco reale. Finché le liste sono vuote la pagina mostra solo "Torino".
+export const SERVED_ZONES: { quartieri: string[]; comuni: string[] } = {
+    quartieri: [],
+    comuni: [],
+};
+
+// Orari in forma leggibile, usati nei testi delle pagine.
+export const OPENING_HOURS_TEXT = 'dal lunedì al venerdì dalle 8:00 alle 18:00 e il sabato dalle 8:00 alle 13:00';
+
+// Briciole di pane (BreadcrumbList) per i dati strutturati di una pagina interna.
+export const breadcrumb = (name: string, path: string) => ({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name, item: `${SITE_URL}${path}` },
+    ],
+});
+
+// Riferimento all'azienda definita in businessStructuredData (stesso @id).
+export const businessRef = { '@id': `${SITE_URL}/#azienda` };
