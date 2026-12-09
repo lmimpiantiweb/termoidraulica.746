@@ -206,7 +206,7 @@ const Quote = () => {
                                             />
                                         </div>
                                         <label htmlFor="privacy" className="text-sm text-mute leading-relaxed cursor-pointer select-none">
-                                            Ho letto e accetto la <Link to="/privacy" className="font-semibold text-primary underline" target="_blank">Privacy Policy</Link>
+                                            Ho letto l'<Link to="/privacy" className="font-semibold text-primary underline" target="_blank">informativa privacy</Link>
                                         </label>
                                     </div>
                                 </div>
