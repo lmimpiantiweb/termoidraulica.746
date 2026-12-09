@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { cn } from '../lib/utils';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 
 const Navbar = () => {
@@ -70,8 +70,8 @@ const Navbar = () => {
             <div className="container mx-auto px-4 h-20 flex items-center justify-between">
                 {/* Logo */}
                 <Link to="/" className="flex items-center gap-2 text-primary font-bold text-2xl">
-                    <img src={logo} alt="LM Impianti" className="h-12 w-auto object-contain" />
-                    <span>LM <span className="text-secondary">Impianti</span></span>
+                    <img src={logo} alt="Logo L.M. Impianti" className="h-12 w-auto object-contain" />
+                    <span>L.M. <span className="text-secondary">Impianti</span></span>
                 </Link>
 
                 {/* Desktop Menu */}

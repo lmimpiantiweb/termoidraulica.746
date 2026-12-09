@@ -5,4 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/',
+  // Il prerendering (scripts/prerender.js) include tutte le dipendenze nel bundle SSR.
+  ssr: { noExternal: true },
 })

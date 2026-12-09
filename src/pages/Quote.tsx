@@ -59,8 +59,8 @@ const Quote = () => {
     return (
         <div className="min-h-screen bg-slate-50 py-12 px-4">
             <SEO
-                title="Preventivo Idraulico Online | LM Impianti Termoidraulica"
-                description="Richiedi un preventivo gratuito per sostituzione caldaia, condizionatori o ristrutturazione bagno. Compila il modulo in pochi click."
+                title="Preventivo idraulico gratuito a Torino | L.M. Impianti"
+                description="Richiedi un preventivo gratuito a L.M. Impianti S.r.l.s. per sostituzione caldaia, climatizzatori, riparazioni o ristrutturazione bagno a Torino."
                 canonical="/preventivo"
             />
             <div className="container mx-auto max-w-4xl">

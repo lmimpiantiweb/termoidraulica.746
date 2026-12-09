@@ -1,72 +1,22 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle, Wrench, Clock, ShieldCheck, Phone, Award, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heatingImg from '../assets/heating.png';
-import plumbingImg from '../assets/plumbing.png';
-import bathroomImg from '../assets/bathroom.png';
-import heroBg from '../assets/hero-bg-updated.jpg';
+import heatingImg from '../assets/heating.webp';
+import plumbingImg from '../assets/plumbing.webp';
+import bathroomImg from '../assets/bathroom.webp';
+import heroBg from '../assets/hero-bg-updated.webp';
 
 import SEO from '../components/SEO';
+import { businessStructuredData } from '../site';
 
 const Home = () => {
-    const structuredData = {
-        "@context": "https://schema.org",
-        "@type": "Plumber",
-        "name": "LM Impianti",
-        "image": "https://idraulicoatorinosrls.it/assets/hero-bg-updated.jpg",
-        "@id": "https://idraulicoatorinosrls.it",
-        "url": "https://idraulicoatorinosrls.it",
-        "telephone": "+393398321087",
-        "description": "LM Impianti offre servizi di idraulica a Torino e provincia. Specializzati in riparazioni urgenti, installazione caldaie, ristrutturazione bagni e impianti di climatizzazione.",
-        "priceRange": "€€",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Via Frassineto, 42",
-            "addressLocality": "Torino",
-            "postalCode": "10139",
-            "addressCountry": "IT"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 45.0692714,
-            "longitude": 7.6374502
-        },
-        "areaServed": {
-            "@type": "City",
-            "name": "Torino"
-        },
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday"
-                ],
-                "opens": "08:00",
-                "closes": "18:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Saturday",
-                "opens": "08:00",
-                "closes": "13:00"
-            }
-        ],
-        "sameAs": [
-            "https://www.linkedin.com/in/marco-laviano-89953232/"
-        ]
-    };
-
     return (
         <div className="w-full overflow-hidden">
             <SEO
-                title="Idraulico Torino | LM Impianti - Pronto Intervento Idraulico a Torino"
-                description="Cerchi un idraulico a Torino? Interventi rapidi e professionali su caldaie, bagni e riparazioni urgenti. Preventivi gratuiti in Torino e provincia."
+                title="Idraulico a Torino | L.M. Impianti S.r.l.s. – Pronto intervento"
+                description="L.M. Impianti S.r.l.s., idraulico a Torino: pronto intervento negli orari di apertura, caldaie, climatizzatori, manutenzione impianti e bagni. Preventivo gratuito."
                 canonical="/"
-                structuredData={structuredData}
+                structuredData={businessStructuredData}
             />
             {/* Hero Section */}
             <section className="relative min-h-screen flex items-center justify-center bg-slate-900 border-b border-slate-800 pb-48 overflow-hidden">
@@ -77,7 +27,7 @@ const Home = () => {
                         transition={{ duration: 10, ease: "easeOut" }}
                         className="w-full h-full"
                     >
-                        <img src={heroBg} alt="Background" className="w-full h-full object-cover object-[center_30%] opacity-100" fetchPriority="high" loading="eager" />
+                        <img src={heroBg} alt="Tecnico L.M. Impianti al lavoro su una caldaia a Torino" className="w-full h-full object-cover object-[center_30%] opacity-100" fetchPriority="high" loading="eager" />
                     </motion.div>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
                 </div>
@@ -85,12 +35,12 @@ const Home = () => {
                 <div className="container mx-auto px-4 z-10 relative mt-20">
                     <div className="max-w-5xl mx-auto text-center">
                         <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: "circOut" }}
                             className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight tracking-tight drop-shadow-2xl"
                         >
-                            Idraulica Torino: <br className="hidden md:block" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-cyan-400">sicurezza e tranquillità</span> a portata di casa.
+                            Idraulico a Torino: <br className="hidden md:block" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-cyan-400">sicurezza e tranquillità</span> a portata di casa.
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 30 }}

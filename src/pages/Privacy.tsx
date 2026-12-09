@@ -6,8 +6,8 @@ const Privacy = () => {
     return (
         <div className="pt-20 min-h-screen bg-slate-50">
             <SEO
-                title="Privacy Policy | LM Impianti"
-                description="Informativa sulla privacy di LM Impianti. Scopri come trattiamo i tuoi dati in conformità con il GDPR."
+                title="Privacy Policy | L.M. Impianti S.r.l.s."
+                description="Informativa sulla privacy di L.M. Impianti S.r.l.s. Scopri come trattiamo i tuoi dati in conformità con il GDPR."
                 canonical="/privacy"
                 noindex={true}
             />
@@ -23,7 +23,7 @@ const Privacy = () => {
 
                     <h3>1. Titolare del Trattamento</h3>
                     <p>
-                        Il titolare del trattamento dei dati è l'azienda <strong>LM Impianti S.r.l.s.</strong>.<br />
+                        Il titolare del trattamento dei dati è l'azienda <strong>L.M. Impianti S.r.l.s.</strong>.<br />
                         Per qualsiasi richiesta relativa alla privacy, puoi contattarci all'indirizzo email: <a href="mailto:lm.impianti.web@gmail.com">lm.impianti.web@gmail.com</a>.
                     </p>
 
