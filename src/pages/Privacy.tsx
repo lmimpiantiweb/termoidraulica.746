@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { COMPANY } from '../site';
 
 const Privacy = () => {
     return (
@@ -19,12 +20,14 @@ const Privacy = () => {
                 <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 prose prose-slate max-w-none">
                     <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Informativa sulla Privacy</h1>
 
-                    <p className="text-slate-500 mb-8">Ultimo aggiornamento: {new Date().toLocaleDateString('it-IT')}</p>
+                    <p className="text-slate-500 mb-8">Ultimo aggiornamento: 9 dicembre 2026</p>
 
                     <h3>1. Titolare del Trattamento</h3>
                     <p>
-                        Il titolare del trattamento dei dati è l'azienda <strong>L.M. Impianti S.r.l.s.</strong>.<br />
-                        Per qualsiasi richiesta relativa alla privacy, puoi contattarci all'indirizzo email: <a href="mailto:lm.impianti.web@gmail.com">lm.impianti.web@gmail.com</a>.
+                        Il titolare del trattamento dei dati è <strong>{COMPANY.legalName}</strong>,
+                        con sede legale in {COMPANY.legalAddress.street}, {COMPANY.legalAddress.postalCode} {COMPANY.legalAddress.city} ({COMPANY.legalAddress.province}),
+                        P.IVA e C.F. {COMPANY.vatId}.<br />
+                        Per qualsiasi richiesta relativa alla privacy, puoi contattarci all'indirizzo email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
                     </p>
 
                     <h3>2. Tipologia di Dati Raccolti</h3>

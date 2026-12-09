@@ -6,9 +6,10 @@ export const SITE_URL = 'https://idraulicoatorinosrls.it';
 export const COMPANY = {
     brand: 'L.M. Impianti',
     legalName: 'L.M. Impianti S.r.l.s.',
-    // TODO: inserire la Partita IVA (solo cifre, es. '12345678901').
-    // Finché è vuota non viene mostrata nel footer né nei dati strutturati.
-    vatId: '',
+    // Denominazione esatta come registrata all'Agenzia delle Entrate (usata nei dati per Google).
+    registeredName: 'L.M. IMPIANTI SRLS',
+    // Partita IVA (coincide con il codice fiscale della società).
+    vatId: '13004560010',
     phone: '+393398321087',
     phoneDisplay: '+39 339 832 1087',
     email: 'lm.impianti.web@gmail.com',
@@ -36,7 +37,8 @@ export const businessStructuredData = {
     '@type': 'Plumber',
     '@id': `${SITE_URL}/#azienda`,
     name: COMPANY.brand,
-    legalName: COMPANY.legalName,
+    legalName: COMPANY.registeredName,
+    taxID: COMPANY.vatId,
     url: `${SITE_URL}/`,
     logo: COMPANY.logo,
     image: COMPANY.ogImage,
