@@ -57,7 +57,7 @@ const Quote = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 py-12 px-4">
+        <div className="min-h-screen bg-slate-50 pt-28 md:pt-32 pb-12 px-4">
             <SEO
                 title="Preventivo idraulico gratuito a Torino | L.M. Impianti"
                 description="Richiedi un preventivo gratuito a L.M. Impianti S.r.l.s. per sostituzione caldaia, climatizzatori, riparazioni o ristrutturazione bagno a Torino."
@@ -103,7 +103,7 @@ const Quote = () => {
 
                     {step === 'details' && (
                         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
-                            <button onClick={() => setStep('category')} className="text-slate-400 text-sm hover:text-slate-600 mb-6">← Indietro</button>
+                            <button onClick={() => setStep('category')} className="text-slate-600 text-sm hover:text-slate-900 mb-6 py-2">← Indietro</button>
                             <h2 className="text-2xl font-bold text-slate-900 mb-6">Dettagli Richiesta</h2>
                             <form onSubmit={handleSubmit(onDetailsSubmit)} className="space-y-6">
                                 <div className="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-6 flex items-start gap-2">
@@ -112,13 +112,15 @@ const Quote = () => {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-slate-700">Descrizione del Lavoro</label>
+                                    <label htmlFor="q-description" className="block text-sm font-bold text-slate-700">Descrizione del Lavoro</label>
                                     <textarea
                                         {...register("description", { required: true })}
-                                        className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all min-h-[150px]"
+                                        id="q-description"
+                                        aria-invalid={errors.description ? true : undefined}
+                                        className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all min-h-[150px]"
                                         placeholder="Descrivi il problema o il tipo di installazione che ti serve. Includi dettagli come marca/modello se conosciuti."
                                     />
-                                    {errors.description && <span className="text-red-500 text-xs">Questo campo è obbligatorio</span>}
+                                    {errors.description && <span className="text-red-600 text-sm">Questo campo è obbligatorio</span>}
                                 </div>
 
                                 <div className="flex justify-end pt-4">
@@ -132,45 +134,59 @@ const Quote = () => {
 
                     {step === 'contact' && (
                         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
-                            <button onClick={() => setStep('details')} className="text-slate-400 text-sm hover:text-slate-600 mb-6">← Indietro</button>
+                            <button onClick={() => setStep('details')} className="text-slate-600 text-sm hover:text-slate-900 mb-6 py-2">← Indietro</button>
                             <h2 className="text-2xl font-bold text-slate-900 mb-6">I Tuoi Contatti</h2>
                             <form onSubmit={handleSubmit(onContactSubmit)} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Nome Completo</label>
+                                        <label htmlFor="q-fullName" className="block text-sm font-bold text-slate-700">Nome Completo</label>
                                         <input
                                             {...register("fullName", { required: true })}
-                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all"
+                                            id="q-fullName"
+                                            aria-invalid={errors.fullName ? true : undefined}
+                                            autoComplete="name"
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all"
                                             placeholder="Mario Rossi"
                                         />
-                                        {errors.fullName && <span className="text-red-500 text-xs">Campo obbligatorio</span>}
+                                        {errors.fullName && <span className="text-red-600 text-sm">Campo obbligatorio</span>}
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Email</label>
+                                        <label htmlFor="q-email" className="block text-sm font-bold text-slate-700">Email</label>
                                         <input
                                             type="email"
                                             {...register("email", { required: true })}
-                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all"
+                                            id="q-email"
+                                            aria-invalid={errors.email ? true : undefined}
+                                            autoComplete="email"
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all"
                                             placeholder="mario@email.com"
                                         />
-                                        {errors.email && <span className="text-red-500 text-xs">Campo obbligatorio</span>}
+                                        {errors.email && <span className="text-red-600 text-sm">Campo obbligatorio</span>}
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Telefono</label>
+                                        <label htmlFor="q-phone" className="block text-sm font-bold text-slate-700">Telefono</label>
                                         <input
                                             {...register("phone", { required: true })}
-                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all"
+                                            type="tel"
+                                            inputMode="tel"
+                                            id="q-phone"
+                                            aria-invalid={errors.phone ? true : undefined}
+                                            autoComplete="tel"
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all"
                                             placeholder="+39 333 1234567"
                                         />
-                                        {errors.phone && <span className="text-red-500 text-xs">Campo obbligatorio</span>}
+                                        {errors.phone && <span className="text-red-600 text-sm">Campo obbligatorio</span>}
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Città/Zona</label>
+                                        <label htmlFor="q-location" className="block text-sm font-bold text-slate-700">Città/Zona</label>
                                         <input
                                             {...register("location", { required: true })}
-                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all"
+                                            id="q-location"
+                                            aria-invalid={errors.location ? true : undefined}
+                                            autoComplete="address-level2"
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all"
                                         />
-                                        {errors.location && <span className="text-red-500 text-xs">Campo obbligatorio</span>}
+                                        {errors.location && <span className="text-red-600 text-sm">Campo obbligatorio</span>}
                                     </div>
                                 </div>
 
@@ -198,7 +214,7 @@ const Quote = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting || !privacyAccepted}
-                                        className={`w-full md:w-auto px-10 py-4 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${isSubmitting || !privacyAccepted ? 'bg-slate-400 cursor-not-allowed' : 'bg-slate-900 hover:bg-slate-800'}`}
+                                        className={`w-full md:w-auto px-10 py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${isSubmitting || !privacyAccepted ? 'bg-slate-200 text-slate-600 cursor-not-allowed' : 'bg-slate-900 text-white hover:bg-slate-800'}`}
                                     >
                                         {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Invia Richiesta'}
                                     </button>

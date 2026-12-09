@@ -12,7 +12,7 @@ export default {
                     foreground: '#f8fafc',
                 },
                 secondary: {
-                    DEFAULT: '#3b82f6', // Blue 500
+                    DEFAULT: '#2563eb', // Blue 600 (contrasto 5,2:1 sul bianco)
                     foreground: '#ffffff',
                 },
                 accent: {
