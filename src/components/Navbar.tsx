@@ -11,6 +11,7 @@ const Navbar = () => {
 
     const navLinks = [
         { name: 'Home', path: '/' },
+        { name: 'Pronto intervento', path: '/pronto-intervento-idraulico-torino' },
         { name: 'Servizi', path: '/servizi' },
         { name: 'Preventivo', path: '/preventivo' },
         { name: 'Contatti', path: '/contatti' },

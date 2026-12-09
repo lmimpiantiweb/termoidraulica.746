@@ -36,6 +36,7 @@ const Footer = () => {
                         <li><Link to="/" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Home</Link></li>
                         <li><Link to="/servizi" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">I Nostri Servizi</Link></li>
                         <li><Link to="/preventivo" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Richiedi Preventivo</Link></li>
+                        <li><Link to="/zone-servite" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Zone servite</Link></li>
                         <li><Link to="/contatti" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Contattaci</Link></li>
                         <li><Link to="/privacy" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Privacy Policy</Link></li>
                     </ul>
@@ -46,7 +47,7 @@ const Footer = () => {
                     <h3 className="text-white font-bold text-lg mb-6">Servizi</h3>
                     <ul className="flex flex-col gap-2 md:gap-4">
                         <li><Link to="/servizi#riscaldamento" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Installazione Caldaie</Link></li>
-                        <li><Link to="/servizi#idraulica-bagno" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Riparazioni Urgenti</Link></li>
+                        <li><Link to="/pronto-intervento-idraulico-torino" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Pronto intervento</Link></li>
                         <li><Link to="/servizi#climatizzazione" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Impianti di Condizionamento</Link></li>
                         <li><Link to="/servizi#riscaldamento" className="inline-block py-1.5 md:py-0 hover:text-white transition-colors">Manutenzione Ordinaria</Link></li>
                     </ul>

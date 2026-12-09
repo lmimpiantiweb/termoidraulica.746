@@ -6,7 +6,7 @@ interface SEOProps {
     description: string;
     canonical?: string;
     noindex?: boolean;
-    structuredData?: object;
+    structuredData?: object | object[];
 }
 
 const SEO = ({ title, description, canonical = '/', noindex = false, structuredData }: SEOProps) => {

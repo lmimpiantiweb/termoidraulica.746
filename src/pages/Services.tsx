@@ -14,7 +14,8 @@ const Services = () => {
             title: "Riscaldamento",
             desc: "Dall'installazione di nuove caldaie a condensazione alla manutenzione ordinaria. Garantiamo efficienza energetica e sicurezza.",
             features: ["Installazione Caldaie a Condensazione", "Lavaggio Impianti", "Pompe di Calore", "Valvole Termostatiche"],
-            img: heatingImg
+            img: heatingImg,
+            alt: "Installazione di una caldaia a condensazione a Torino"
         },
         {
             id: "climatizzazione",
@@ -22,7 +23,8 @@ const Services = () => {
             title: "Climatizzazione",
             desc: "Soluzioni per il raffrescamento estivo con installazione di climatizzatori monosplit, multisplit e canalizzati delle migliori marche.",
             features: ["Installazione Climatizzatori", "Ricarica Gas", "Sanificazione Filtri", "Manutenzione", "Assistenza Guasti"],
-            img: coolingImg
+            img: coolingImg,
+            alt: "Climatizzatore installato in un appartamento a Torino"
         },
         {
             id: "idraulica-bagno",
@@ -30,7 +32,8 @@ const Services = () => {
             title: "Idraulica & Bagno",
             desc: "Interventi idraulici completi, dalla piccola riparazione alla ristrutturazione chiavi in mano del tuo bagno.",
             features: ["Riparazione Guasti Bagno", "Manutenzione Impianti Idraulici", "Sostituzione Sanitari", "Box Doccia", "Rubinetteria"],
-            img: bathroomImg
+            img: bathroomImg,
+            alt: "Bagno ristrutturato con sanitari e box doccia nuovi"
         }
     ];
 
@@ -42,8 +45,8 @@ const Services = () => {
                 canonical="/servizi"
             />
             <div className="bg-slate-900 py-12 md:py-20 text-center">
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">I Nostri Servizi</h1>
-                <p className="text-slate-300 text-lg max-w-2xl mx-auto px-4">Qualità, innovazione e risparmio energetico per la tua casa.</p>
+                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">Servizi idraulici a Torino</h1>
+                <p className="text-slate-300 text-lg max-w-2xl mx-auto px-4">Caldaie, climatizzatori, impianti idraulici e bagni: qualità e risparmio energetico per la tua casa. Per i guasti urgenti c'è il <Link to="/pronto-intervento-idraulico-torino" className="text-white underline font-semibold">pronto intervento</Link>.</p>
             </div>
 
             <div className="container mx-auto px-4 py-12 md:py-20 space-y-16 md:space-y-20">
@@ -56,7 +59,7 @@ const Services = () => {
                                 viewport={{ once: true }}
                                 className="rounded-3xl overflow-hidden shadow-2xl relative h-64 sm:h-80 md:h-[400px]"
                             >
-                                <img src={service.img} alt={service.title} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+                                <img src={service.img} alt={service.alt} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
                             </motion.div>
                         </div>
