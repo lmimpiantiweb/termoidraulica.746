@@ -85,22 +85,28 @@ const Home = () => {
                 structuredData={businessStructuredData}
             />
 
-            {/* Hero: su smartphone il titolo sta sopra la foto, su desktop testo a sinistra e foto a destra */}
+            {/* Hero: su smartphone il titolo sta sopra una foto piccola, inquadrata sulla parte bassa del bagno, su desktop testo a sinistra e foto a destra */}
             <section className="wrap !px-4 md:!px-10 lg:!px-[72px] pt-24 md:pt-32 pb-4 md:pb-16">
                 <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-8">
-                    <figure className="row-start-1 col-start-1 md:col-start-8 md:col-span-5 md:row-span-4 m-0 flex flex-col gap-3">
+                    <figure className="row-start-2 col-start-1 mt-5 md:mt-0 md:row-start-1 md:col-start-8 md:col-span-5 md:row-span-4 m-0 flex flex-row md:flex-col gap-4 md:gap-3">
                         <img
                             src={bagnoImg}
                             width={700}
                             height={976}
                             alt="Bagno ristrutturato da L.M. Impianti con doccia a filo pavimento e mobile sospeso"
-                            className="w-full h-[520px] md:h-auto md:aspect-[4/5] md:max-h-[calc(100svh-15.5rem)] md:min-h-[420px] object-cover object-[center_60%] md:object-center"
+                            className="w-[44%] shrink-0 h-auto aspect-[700/976] object-cover md:w-full md:h-auto md:aspect-[4/5] md:max-h-[calc(100svh-15.5rem)] md:min-h-[420px] md:object-center"
                             fetchPriority="high"
                             loading="eager"
                         />
+                        {/* Su smartphone, accanto alla foto: informazioni rapide */}
+                        <dl className="md:hidden flex-1 flex flex-col justify-between border-y border-rule">
+                            <Fact label="Orari">Lun–Ven 8–18<br />Sab 8–13</Fact>
+                            <Fact label="Zona" className="border-t border-rule">Torino e provincia</Fact>
+                            <Fact label="Preventivo" className="border-t border-rule">Gratuito, senza impegno</Fact>
+                        </dl>
                         <figcaption className="hidden md:block text-[13px] text-mute">Un nostro lavoro: bagno ristrutturato a Torino.</figcaption>
                     </figure>
-                    <div className="row-start-1 col-start-1 self-end z-10 bg-ivory border-t border-rule md:border-0 md:bg-transparent px-5 pt-[22px] pb-5 md:p-0 md:col-span-7 md:row-start-2 flex flex-col gap-3 md:gap-8">
+                    <div className="row-start-1 col-start-1 px-1 pt-2 md:p-0 md:col-span-7 md:row-start-2 flex flex-col gap-3 md:gap-8">
                         <Eyebrow>Termoidraulica · Torino<span className="hidden md:inline"> e provincia</span></Eyebrow>
                         <h1 className="font-serif font-normal text-[38px] md:text-[56px] lg:text-[80px] leading-none tracking-[-0.015em]">
                             Idraulico a Torino: pronto intervento, caldaie e bagni
@@ -120,11 +126,6 @@ const Home = () => {
                             </Link>
                         </div>
                         {/* Informazioni rapide */}
-                        <dl className="grid grid-cols-3 border-y border-rule md:hidden">
-                            <Fact label="Orari">Lun–Ven 8–18<br />Sab 8–13</Fact>
-                            <Fact label="Zona" className="border-l border-rule pl-2">Torino e provincia</Fact>
-                            <Fact label="Preventivo" className="border-l border-rule pl-2">Gratuito, senza impegno</Fact>
-                        </dl>
                     </div>
                 </div>
             </section>
