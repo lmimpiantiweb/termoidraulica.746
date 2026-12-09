@@ -31,6 +31,12 @@ export const OPENING_HOURS = [
     { days: ['Saturday'], opens: '08:00', closes: '13:00' },
 ];
 
+// Area servita nei dati strutturati: Torino e provincia (Città metropolitana di Torino).
+export const AREA_SERVED_SCHEMA = [
+    { '@type': 'City', name: 'Torino' },
+    { '@type': 'AdministrativeArea', name: 'Città metropolitana di Torino' },
+];
+
 // Dati strutturati (schema.org) dell'attività: un unico blocco, usato in home.
 export const businessStructuredData = {
     '@context': 'https://schema.org',
@@ -57,7 +63,8 @@ export const businessStructuredData = {
         addressRegion: COMPANY.legalAddress.province,
         addressCountry: COMPANY.legalAddress.country,
     },
-    areaServed: { '@type': 'City', name: COMPANY.areaServed },
+    // Area servita: Torino e provincia.
+    areaServed: AREA_SERVED_SCHEMA,
     openingHoursSpecification: OPENING_HOURS.map((h) => ({
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: h.days,
@@ -89,3 +96,4 @@ export const breadcrumb = (name: string, path: string) => ({
 
 // Riferimento all'azienda definita in businessStructuredData (stesso @id).
 export const businessRef = { '@id': `${SITE_URL}/#azienda` };
+
