@@ -51,7 +51,7 @@ const Privacy = () => {
                         <li>Gestire il rapporto pre-contrattuale o contrattuale.</li>
                     </ul>
                     <p>
-                        La base giuridica del trattamento è il <strong>consenso</strong> dell'utente (espresso mediante l'invio del modulo) e l'esecuzione di misure precontrattuali.
+                        La base giuridica del trattamento è l'<strong>esecuzione di misure precontrattuali</strong> adottate su richiesta dell'interessato e, se l'incarico viene affidato, l'esecuzione del contratto (art. 6, par. 1, lett. b GDPR).
                     </p>
 
                     <h3>4. Modalità di Trattamento e Conservazione</h3>
@@ -74,11 +74,14 @@ const Privacy = () => {
                     </p>
                     <ul>
                         <li>Chiedere l'accesso, la rettifica o la cancellazione dei propri dati.</li>
-                        <li>Opporsi al trattamento o chiederne la limitazione.</li>
-                        <li>Revocare il consenso in qualsiasi momento.</li>
+                        <li>Chiedere la limitazione del trattamento.</li>
+                        <li>Ricevere i propri dati in un formato strutturato e leggibile (portabilità).</li>
                     </ul>
                     <p>
-                        Per esercitare tali diritti, scrivi a <a href="mailto:lm.impianti.web@gmail.com">lm.impianti.web@gmail.com</a>.
+                        Per esercitare tali diritti, scrivi a <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+                    </p>
+                    <p>
+                        Se ritieni che il trattamento dei tuoi dati violi il Regolamento (UE) 2016/679, hai il diritto di proporre reclamo al Garante per la protezione dei dati personali (Piazza Venezia 11, 00187 Roma – <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>) o di rivolgerti all'autorità giudiziaria.
                     </p>
 
 
