@@ -13,11 +13,11 @@ const Privacy = () => {
                 noindex={true}
             />
             <div className="container mx-auto px-4 py-12 max-w-4xl">
-                <Link to="/" className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 mb-8 transition-colors">
+                <Link to="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-8 transition-colors">
                     <ArrowLeft className="w-4 h-4" /> Torna alla Home
                 </Link>
 
-                <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 prose prose-slate max-w-none">
+                <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 text-slate-700 leading-relaxed [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:mt-10 [&_h3]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:space-y-1 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2">
                     <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Informativa sulla Privacy</h1>
 
                     <p className="text-slate-500 mb-8">Ultimo aggiornamento: 9 dicembre 2026</p>

@@ -32,13 +32,13 @@ const Home = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
                 </div>
 
-                <div className="container mx-auto px-4 z-10 relative mt-20">
+                <div className="container mx-auto px-4 z-10 relative mt-28 md:mt-20">
                     <div className="max-w-5xl mx-auto text-center">
                         <motion.h1
                             initial={{ y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: "circOut" }}
-                            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight tracking-tight drop-shadow-2xl"
+                            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 md:mb-8 leading-tight tracking-tight drop-shadow-2xl"
                         >
                             Idraulico a Torino: <br className="hidden md:block" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-cyan-400">sicurezza e tranquillità</span> a portata di casa.
                         </motion.h1>
@@ -46,7 +46,7 @@ const Home = () => {
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2, ease: "circOut" }}
-                            className="text-xl md:text-3xl text-white mb-12 leading-relaxed max-w-3xl mx-auto drop-shadow-lg font-medium antialiased"
+                            className="text-lg sm:text-xl md:text-3xl text-white mb-10 md:mb-12 leading-relaxed max-w-3xl mx-auto drop-shadow-lg font-medium antialiased"
                         >
                             Interventi rapidi a <strong>Torino e provincia</strong>. Professionalità e soluzioni su misura per il tuo comfort.
                         </motion.p>
@@ -78,7 +78,7 @@ const Home = () => {
                         <p className="text-slate-600 max-w-2xl mx-auto font-medium text-lg leading-relaxed">Dall'installazione alla manutenzione, ci prendiamo cura del tuo impianto a 360°.</p>
                     </div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8 [&>*:nth-child(odd):last-child]:col-span-2 lg:[&>*:nth-child(odd):last-child]:col-span-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 sm:[&>*:nth-child(odd):last-child]:col-span-2 lg:[&>*:nth-child(odd):last-child]:col-span-1">
                         <ServiceCard
                             title="Impianti Termici"
                             items={['Installazione caldaie a condensazione', 'Manutenzione impianti idraulici', 'Pompe di calore']}
@@ -107,7 +107,7 @@ const Home = () => {
             {/* Benefits Section */}
             <section className="py-12 md:py-20 bg-slate-50 relative z-10">
                 <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 [&>*:nth-child(odd):last-child]:col-span-2 md:[&>*:nth-child(odd):last-child]:col-span-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 sm:[&>*:nth-child(odd):last-child]:col-span-2 md:[&>*:nth-child(odd):last-child]:col-span-1">
                         <BenefitCard
                             icon={<Clock className="w-full h-full text-white" />}
                             title="Rapidità ed Efficienza"

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,6 +10,12 @@
 
   body {
     @apply bg-white text-slate-900 font-sans antialiased;
+  }
+
+  /* Contorno ben visibile quando si naviga con la tastiera */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary;
+    outline-style: solid;
   }
 }
 

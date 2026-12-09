@@ -1,54 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { cn } from '../lib/utils';
 import logo from '../assets/logo.webp';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [hidden, setHidden] = useState(true); // Default hidden at top
-    const { scrollY } = useScroll();
     const location = useLocation();
-
-    // Also check on mount and route change
-    useEffect(() => {
-        const isHome = location.pathname === '/' || location.pathname.endsWith('/termoidraulica.746/');
-
-        if (isHome) {
-            setHidden(false); // Always show on home
-        } else {
-            // On other pages, obey scroll position
-            if (window.scrollY < 50) setHidden(true);
-            else setHidden(false);
-        }
-    }, [location.pathname]);
-
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        const isHome = location.pathname === '/' || location.pathname.endsWith('/termoidraulica.746/');
-
-        if (isHome) {
-            setHidden(false);
-            return; // Exit early, never hide on home
-        }
-
-        if (latest < 50) {
-            setHidden(true); // At top: hide
-        } else {
-            setHidden(false); // Scrolled down: show
-        }
-    });
-
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            if (e.clientY < 100) {
-                setHidden(false);
-            }
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
 
     const navLinks = [
         { name: 'Home', path: '/' },
@@ -58,18 +17,13 @@ const Navbar = () => {
     ];
 
     return (
-        <motion.nav
-            variants={{
-                visible: { y: 0 },
-                hidden: { y: -100 },
-            }}
-            animate={hidden ? "hidden" : "visible"}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+        <nav
+            aria-label="Menu principale"
             className="fixed top-0 left-0 right-0 z-50 glass-nav"
         >
             <div className="container mx-auto px-4 h-20 flex items-center justify-between">
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-2 text-primary font-bold text-2xl">
+                <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2 text-primary font-bold text-2xl">
                     <img src={logo} alt="Logo L.M. Impianti" className="h-12 w-auto object-contain" />
                     <span>L.M. <span className="text-secondary">Impianti</span></span>
                 </Link>
@@ -80,6 +34,7 @@ const Navbar = () => {
                         <Link
                             key={link.path}
                             to={link.path}
+                            aria-current={location.pathname === link.path ? 'page' : undefined}
                             className={cn(
                                 "text-sm font-medium transition-colors hover:text-secondary",
                                 location.pathname === link.path ? "text-secondary" : "text-slate-600"
@@ -99,8 +54,12 @@ const Navbar = () => {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden p-2 text-slate-900"
+                    type="button"
+                    className="md:hidden p-2 -mr-2 text-slate-900 rounded-lg"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label={isOpen ? 'Chiudi il menu' : 'Apri il menu'}
+                    aria-expanded={isOpen}
+                    aria-controls="menu-mobile"
                 >
                     {isOpen ? <X /> : <Menu />}
                 </button>
@@ -110,6 +69,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="menu-mobile"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
@@ -121,6 +81,7 @@ const Navbar = () => {
                                     key={link.path}
                                     to={link.path}
                                     onClick={() => setIsOpen(false)}
+                                    aria-current={location.pathname === link.path ? 'page' : undefined}
                                     className={cn(
                                         "text-lg font-medium transition-colors",
                                         location.pathname === link.path ? "text-secondary" : "text-slate-600"
@@ -140,7 +101,7 @@ const Navbar = () => {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.nav>
+        </nav>
     );
 };
 

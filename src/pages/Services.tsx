@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Wrench, Check, ArrowRight } from 'lucide-react';
+import { Flame, Snowflake, Droplets, Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import heatingImg from '../assets/heating.webp';
 import coolingImg from '../assets/cooling.webp';
@@ -9,18 +9,24 @@ import SEO from '../components/SEO';
 const Services = () => {
     const serviceList = [
         {
+            id: "riscaldamento",
+            icon: Flame,
             title: "Riscaldamento",
             desc: "Dall'installazione di nuove caldaie a condensazione alla manutenzione ordinaria. Garantiamo efficienza energetica e sicurezza.",
             features: ["Installazione Caldaie a Condensazione", "Lavaggio Impianti", "Pompe di Calore", "Valvole Termostatiche"],
             img: heatingImg
         },
         {
+            id: "climatizzazione",
+            icon: Snowflake,
             title: "Climatizzazione",
             desc: "Soluzioni per il raffrescamento estivo con installazione di climatizzatori monosplit, multisplit e canalizzati delle migliori marche.",
             features: ["Installazione Climatizzatori", "Ricarica Gas", "Sanificazione Filtri", "Manutenzione", "Assistenza Guasti"],
             img: coolingImg
         },
         {
+            id: "idraulica-bagno",
+            icon: Droplets,
             title: "Idraulica & Bagno",
             desc: "Interventi idraulici completi, dalla piccola riparazione alla ristrutturazione chiavi in mano del tuo bagno.",
             features: ["Riparazione Guasti Bagno", "Manutenzione Impianti Idraulici", "Sostituzione Sanitari", "Box Doccia", "Rubinetteria"],
@@ -42,13 +48,13 @@ const Services = () => {
 
             <div className="container mx-auto px-4 py-12 md:py-20 space-y-16 md:space-y-20">
                 {serviceList.map((service, idx) => (
-                    <div key={idx} className={`flex flex-col md:flex-row gap-12 items-center ${idx % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+                    <section key={service.id} id={service.id} className={`scroll-mt-24 flex flex-col md:flex-row gap-8 md:gap-12 items-center ${idx % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                         <div className="w-full md:w-1/2">
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
-                                className="rounded-3xl overflow-hidden shadow-2xl relative h-[400px]"
+                                className="rounded-3xl overflow-hidden shadow-2xl relative h-64 sm:h-80 md:h-[400px]"
                             >
                                 <img src={service.img} alt={service.title} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
@@ -56,14 +62,14 @@ const Services = () => {
                         </div>
                         <div className="w-full md:w-1/2">
                             <div className="bg-secondary/10 p-3 rounded-xl w-fit mb-6">
-                                <Wrench className="w-8 h-8 text-secondary" />
+                                <service.icon className="w-8 h-8 text-secondary" aria-hidden="true" />
                             </div>
                             <h2 className="text-3xl font-bold text-slate-900 mb-4">{service.title}</h2>
                             <p className="text-slate-600 text-lg leading-relaxed mb-8">{service.desc}</p>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                                 {service.features.map((feat, i) => (
                                     <li key={i} className="flex items-center gap-2">
-                                        <Check className="w-5 h-5 text-green-500" />
+                                        <Check className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
                                         <span className="font-medium text-slate-700">{feat}</span>
                                     </li>
                                 ))}
@@ -72,7 +78,7 @@ const Services = () => {
                                 Chiedi Preventivo <ArrowRight className="w-4 h-4" />
                             </Link>
                         </div>
-                    </div>
+                    </section>
                 ))}
             </div>
         </div>
