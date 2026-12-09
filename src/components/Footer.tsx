@@ -1,6 +1,7 @@
 import { MapPin, Mail, Phone, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
+import { COMPANY } from '../site';
 
 const Footer = () => {
     return (
@@ -9,8 +10,8 @@ const Footer = () => {
                 {/* Brand */}
                 <div>
                     <div className="flex items-center gap-2 text-white font-bold text-2xl mb-6">
-                        <img src={logo} alt="LM Impianti" className="h-12 w-auto object-contain" />
-                        <span>LM <span className="text-secondary">Impianti</span></span>
+                        <img src={logo} alt="Logo L.M. Impianti" className="h-12 w-auto object-contain" />
+                        <span>L.M. <span className="text-secondary">Impianti</span></span>
                     </div>
                     <p className="leading-relaxed mb-6">
                         Soluzioni professionali per il tuo comfort domestico. Operiamo a Torino e dintorni. Impianti idraulici, riscaldamento e ristrutturazioni "chiavi in mano".
@@ -71,7 +72,11 @@ const Footer = () => {
                 </div>
             </div>
             <div className="container mx-auto px-4 pt-8 mt-12 border-t border-slate-900 text-center text-sm">
-                <p>&copy; {new Date().getFullYear()} LM Impianti S.r.l.s. Tutti i diritti riservati.</p>
+                <p>
+                    &copy; {new Date().getFullYear()} {COMPANY.legalName}
+                    {COMPANY.vatId && <> – P.IVA {COMPANY.vatId}</>}
+                    {' '}– Sede legale: {COMPANY.legalAddress.street}, {COMPANY.legalAddress.postalCode} {COMPANY.legalAddress.city} ({COMPANY.legalAddress.province}). Tutti i diritti riservati.
+                </p>
             </div>
         </footer >
     );

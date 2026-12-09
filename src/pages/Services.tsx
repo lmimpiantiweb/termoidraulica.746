@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 import { Wrench, Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heatingImg from '../assets/heating.png';
-import coolingImg from '../assets/cooling.png';
-import bathroomImg from '../assets/bathroom.png';
+import heatingImg from '../assets/heating.webp';
+import coolingImg from '../assets/cooling.webp';
+import bathroomImg from '../assets/bathroom.webp';
 import SEO from '../components/SEO';
 
 const Services = () => {
@@ -31,8 +31,8 @@ const Services = () => {
     return (
         <div className="pt-20">
             <SEO
-                title="Servizi Idraulici a Torino | Caldaie, Bagni e Riparazioni"
-                description="Servizi idraulici completi a Torino e provincia. Installazione caldaie, ristrutturazione bagni e manutenzione impianti. Idraulico esperto a tua disposizione."
+                title="Servizi idraulici a Torino: caldaie, clima e bagni | L.M. Impianti"
+                description="Installazione e manutenzione caldaie, climatizzatori, riparazioni idrauliche e ristrutturazione bagni a Torino. L.M. Impianti S.r.l.s., preventivo gratuito."
                 canonical="/servizi"
             />
             <div className="bg-slate-900 py-12 md:py-20 text-center">

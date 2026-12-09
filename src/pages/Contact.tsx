@@ -7,8 +7,8 @@ const Contact = () => {
     return (
         <div className="pt-20 min-h-screen bg-slate-50">
             <SEO
-                title="Contatti Idraulico Torino | LM Impianti - 339 832 1087"
-                description="Hai bisogno di un idraulico? Contattaci per urgenze, preventivi o informazioni. Telefono: 339 832 1087. Email: lm.impianti.web@gmail.com."
+                title="Contatti L.M. Impianti S.r.l.s. – Idraulico Torino | 339 832 1087"
+                description="Contatta L.M. Impianti, idraulico a Torino: telefono e WhatsApp 339 832 1087, email lm.impianti.web@gmail.com. Lun-ven 8-18, sabato 8-13."
                 canonical="/contatti"
             />
             {/* Hero Section */}
@@ -109,7 +109,7 @@ const Contact = () => {
                                 <span className="text-xs md:text-base">Sabato: 08:00 - 13:00</span>
                             </div>
                             <div className="bg-slate-50 p-3 md:p-4 rounded-xl">
-                                <strong className="block text-slate-900 mb-1 text-xs md:text-sm uppercase tracking-wide">Sede Operativa</strong>
+                                <strong className="block text-slate-900 mb-1 text-xs md:text-sm uppercase tracking-wide">Sede legale</strong>
                                 <span className="text-xs md:text-base">Via Frassineto, 42</span><br />
                                 <span className="text-xs md:text-base">10139 Torino (TO)</span>
                             </div>
