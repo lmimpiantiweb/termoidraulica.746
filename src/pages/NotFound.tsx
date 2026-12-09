@@ -4,22 +4,22 @@ import { Phone } from 'lucide-react';
 import { COMPANY } from '../site';
 
 const NotFound = () => (
-    <div className="pt-20 min-h-[70vh] flex items-center justify-center px-4">
+    <div className="wrap pt-28 md:pt-40 pb-16 min-h-[70vh]">
         <Helmet>
             <title>Pagina non trovata | L.M. Impianti</title>
             <meta name="robots" content="noindex" />
         </Helmet>
-        <div className="text-center max-w-lg py-16">
-            <p className="text-secondary font-bold mb-2">Errore 404</p>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Pagina non trovata</h1>
-            <p className="text-slate-600 mb-8">
+        <div className="max-w-2xl flex flex-col gap-4 md:gap-6">
+            <p className="text-xs md:text-sm tracking-[0.08em] uppercase font-semibold">Errore 404</p>
+            <h1 className="font-serif font-normal text-[40px] md:text-6xl leading-none">Pagina non trovata</h1>
+            <p className="text-mute text-base md:text-lg leading-relaxed">
                 La pagina che cerchi non esiste o è stata spostata. Torna alla home oppure chiamaci direttamente.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/" className="px-6 py-3 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-colors">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-2">
+                <Link to="/" className="btn btn-dark">
                     Torna alla home
                 </Link>
-                <a href={`tel:${COMPANY.phone}`} className="px-6 py-3 rounded-xl border border-slate-300 text-slate-900 font-bold hover:bg-slate-100 transition-colors inline-flex items-center justify-center gap-2">
+                <a href={`tel:${COMPANY.phone}`} className="btn btn-line">
                     <Phone className="w-4 h-4" aria-hidden="true" /> {COMPANY.phoneDisplay}
                 </a>
             </div>

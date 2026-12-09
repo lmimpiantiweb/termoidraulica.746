@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Flame, Snowflake, Droplets, Check, ArrowRight } from 'lucide-react';
+import { Flame, Snowflake, Droplets, ArrowRight } from 'lucide-react';
+import { PageHeader, SectionTitle, CallBand } from '../components/ui';
 import { Link } from 'react-router-dom';
 import heatingImg from '../assets/heating.webp';
 import coolingImg from '../assets/cooling.webp';
@@ -38,52 +38,59 @@ const Services = () => {
     ];
 
     return (
-        <div className="pt-20">
+        <div>
             <SEO
                 title="Servizi idraulici a Torino: caldaie, clima e bagni | L.M. Impianti"
                 description="Installazione e manutenzione caldaie, climatizzatori, riparazioni idrauliche e ristrutturazione bagni a Torino. L.M. Impianti S.r.l.s., preventivo gratuito."
                 canonical="/servizi"
             />
-            <div className="bg-slate-900 py-12 md:py-20 text-center">
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">Servizi idraulici a Torino</h1>
-                <p className="text-slate-300 text-lg max-w-2xl mx-auto px-4">Caldaie, climatizzatori, impianti idraulici e bagni: qualità e risparmio energetico per la tua casa. Per i guasti urgenti c'è il <Link to="/pronto-intervento-idraulico-torino" className="text-white underline font-semibold">pronto intervento</Link>.</p>
-            </div>
+            <PageHeader eyebrow="I nostri servizi" title="Servizi idraulici a Torino">
+                <p>Caldaie, climatizzatori, impianti idraulici e bagni: qualità e risparmio energetico per la tua casa. Per i guasti urgenti c'è il <Link to="/pronto-intervento-idraulico-torino" className="text-primary underline underline-offset-4 font-semibold">pronto intervento</Link>.</p>
+            </PageHeader>
 
-            <div className="container mx-auto px-4 py-12 md:py-20 space-y-16 md:space-y-20">
+            {/* Indice rapido delle sezioni */}
+            <nav aria-label="Sezioni della pagina" className="wrap">
+                <ul className="flex flex-wrap gap-2 pb-2">
+                    {serviceList.map((service, idx) => (
+                        <li key={service.id}>
+                            <a href={`#${service.id}`} className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-rule bg-white text-sm font-semibold hover:border-primary transition-colors">
+                                <span className="text-mute">0{idx + 1}</span> {service.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+
+            <div className="wrap">
                 {serviceList.map((service, idx) => (
-                    <section key={service.id} id={service.id} className={`scroll-mt-24 flex flex-col md:flex-row gap-8 md:gap-12 items-center ${idx % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
-                        <div className="w-full md:w-1/2">
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                className="rounded-3xl overflow-hidden shadow-2xl relative h-64 sm:h-80 md:h-[400px]"
-                            >
-                                <img src={service.img} alt={service.alt} className="w-full h-full object-cover" loading="lazy" decoding="async" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
-                            </motion.div>
+                    <section key={service.id} id={service.id} className="scroll-mt-24 py-12 md:py-20 border-b border-rule last:border-b-0 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 md:items-center">
+                        <div className={`md:col-span-6 ${idx % 2 === 1 ? 'md:order-2 md:col-start-7' : ''}`}>
+                            <img src={service.img} alt={service.alt} className="w-full aspect-[4/3] object-cover" loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
                         </div>
-                        <div className="w-full md:w-1/2">
-                            <div className="bg-secondary/10 p-3 rounded-xl w-fit mb-6">
-                                <service.icon className="w-8 h-8 text-secondary" aria-hidden="true" />
+                        <div className={`md:col-span-5 ${idx % 2 === 1 ? 'md:order-1' : 'md:col-start-8'} flex flex-col gap-5`}>
+                            <div className="flex items-center gap-3 text-sm font-semibold">
+                                <span>0{idx + 1}</span>
+                                <service.icon className="w-5 h-5 text-mute" aria-hidden="true" />
                             </div>
-                            <h2 className="text-3xl font-bold text-slate-900 mb-4">{service.title}</h2>
-                            <p className="text-slate-600 text-lg leading-relaxed mb-8">{service.desc}</p>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <SectionTitle>{service.title}</SectionTitle>
+                            <p className="text-mute text-base md:text-lg leading-relaxed">{service.desc}</p>
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 border-t border-rule pt-5">
                                 {service.features.map((feat, i) => (
-                                    <li key={i} className="flex items-center gap-2">
-                                        <Check className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
-                                        <span className="font-medium text-slate-700">{feat}</span>
+                                    <li key={i} className="text-[15px] md:text-base">
+                                        <span aria-hidden="true">— </span>{feat}
                                     </li>
                                 ))}
                             </ul>
-                            <Link to="/preventivo" className="inline-flex items-center gap-2 text-white bg-slate-900 px-8 py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors">
-                                Chiedi Preventivo <ArrowRight className="w-4 h-4" />
-                            </Link>
+                            <div>
+                                <Link to="/preventivo" className="btn btn-dark mt-1">
+                                    Chiedi preventivo <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                </Link>
+                            </div>
                         </div>
                     </section>
                 ))}
             </div>
+            <CallBand />
         </div>
     );
 };

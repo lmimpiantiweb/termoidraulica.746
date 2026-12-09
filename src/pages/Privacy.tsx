@@ -5,22 +5,22 @@ import { COMPANY } from '../site';
 
 const Privacy = () => {
     return (
-        <div className="pt-20 min-h-screen bg-slate-50">
+        <div>
             <SEO
                 title="Privacy Policy | L.M. Impianti S.r.l.s."
                 description="Informativa sulla privacy di L.M. Impianti S.r.l.s. Scopri come trattiamo i tuoi dati in conformità con il GDPR."
                 canonical="/privacy"
                 noindex={true}
             />
-            <div className="container mx-auto px-4 py-12 max-w-4xl">
-                <Link to="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-8 transition-colors">
+            <div className="wrap pt-28 md:pt-40 pb-16 md:pb-24">
+                <Link to="/" className="inline-flex items-center gap-2 text-mute hover:text-primary mb-8 transition-colors text-sm font-semibold">
                     <ArrowLeft className="w-4 h-4" /> Torna alla Home
                 </Link>
 
-                <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 text-slate-700 leading-relaxed [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:mt-10 [&_h3]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:space-y-1 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2">
-                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Informativa sulla Privacy</h1>
+                <div className="max-w-3xl text-primary/90 text-base md:text-[17px] leading-relaxed [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-primary [&_h3]:pt-8 [&_h3]:border-t [&_h3]:border-rule [&_h3]:mt-10 [&_h3]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:space-y-1 [&_a]:text-primary [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2">
+                    <h1 className="font-serif font-normal text-[40px] md:text-6xl leading-none mb-6">Informativa sulla Privacy</h1>
 
-                    <p className="text-slate-500 mb-8">Ultimo aggiornamento: 9 dicembre 2026</p>
+                    <p className="text-mute mb-8">Ultimo aggiornamento: 9 dicembre 2026</p>
 
                     <h3>1. Titolare del Trattamento</h3>
                     <p>

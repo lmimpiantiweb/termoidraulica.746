@@ -22,23 +22,23 @@ const Navbar = () => {
             aria-label="Menu principale"
             className="fixed top-0 left-0 right-0 z-50 glass-nav"
         >
-            <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div className="wrap h-20 flex items-center justify-between">
                 {/* Logo */}
-                <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2 text-primary font-bold text-2xl">
-                    <img src={logo} alt="Logo L.M. Impianti" className="h-12 w-auto object-contain" />
-                    <span>L.M. <span className="text-secondary">Impianti</span></span>
+                <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2.5 text-primary">
+                    <img src={logo} alt="Logo L.M. Impianti" width={40} height={40} className="h-9 md:h-10 w-auto object-contain" />
+                    <span className="font-serif text-[22px] md:text-[28px] leading-none">L.M. Impianti</span>
                 </Link>
 
                 {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden md:flex items-center gap-6 lg:gap-9">
                     {navLinks.map((link) => (
                         <Link
                             key={link.path}
                             to={link.path}
                             aria-current={location.pathname === link.path ? 'page' : undefined}
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-secondary",
-                                location.pathname === link.path ? "text-secondary" : "text-slate-600"
+                                "text-[15px] text-primary underline-offset-[6px] hover:underline",
+                                location.pathname === link.path && "underline font-semibold"
                             )}
                         >
                             {link.name}
@@ -46,7 +46,7 @@ const Navbar = () => {
                     ))}
                     <a
                         href="tel:+393398321087"
-                        className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
+                        className="btn btn-dark h-11 px-5 text-[15px]"
                     >
                         <Phone className="w-4 h-4" />
                         <span>Chiamaci</span>
@@ -56,7 +56,7 @@ const Navbar = () => {
                 {/* Mobile Toggle */}
                 <button
                     type="button"
-                    className="md:hidden p-2 -mr-2 text-slate-900 rounded-lg"
+                    className="md:hidden p-2 -mr-2 text-primary rounded-lg"
                     onClick={() => setIsOpen(!isOpen)}
                     aria-label={isOpen ? 'Chiudi il menu' : 'Apri il menu'}
                     aria-expanded={isOpen}
@@ -74,9 +74,9 @@ const Navbar = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-white border-b border-slate-100 overflow-hidden"
+                        className="md:hidden bg-ivory border-b border-rule overflow-hidden"
                     >
-                        <div className="container mx-auto px-4 py-8 flex flex-col gap-6">
+                        <div className="wrap py-6 flex flex-col gap-1">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.path}
@@ -84,8 +84,8 @@ const Navbar = () => {
                                     onClick={() => setIsOpen(false)}
                                     aria-current={location.pathname === link.path ? 'page' : undefined}
                                     className={cn(
-                                        "text-lg font-medium transition-colors",
-                                        location.pathname === link.path ? "text-secondary" : "text-slate-600"
+                                        "font-serif text-[28px] leading-tight py-1.5 text-primary underline-offset-[6px]",
+                                        location.pathname === link.path && "underline"
                                     )}
                                 >
                                     {link.name}
@@ -93,7 +93,7 @@ const Navbar = () => {
                             ))}
                             <a
                                 href="tel:+393398321087"
-                                className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-xl text-base font-bold"
+                                className="btn btn-dark mt-4"
                             >
                                 <Phone className="w-5 h-5" />
                                 <span>Chiama Ora</span>

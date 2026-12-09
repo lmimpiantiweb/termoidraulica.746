@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, Phone } from 'lucide-react';
+import { Eyebrow, TextLink, CallBand } from '../components/ui';
 import { Link } from 'react-router-dom';
 import bagnoImg from '../assets/ristrutturazione-bagno-doccia-filo-mobile-sospeso.webp';
 import centraleImg from '../assets/centrale-termica-caldaia-ferroli.webp';
@@ -69,20 +70,10 @@ const useAutoScroll = () => {
     return ref;
 };
 
-const Eyebrow = ({ children, className = '' }: { children: React.ReactNode, className?: string }) => (
-    <p className={`text-xs md:text-sm tracking-[0.08em] uppercase font-semibold ${className}`}>{children}</p>
-);
-
-const TextLink = ({ to, children, className = '' }: { to: string, children: React.ReactNode, className?: string }) => (
-    <Link to={to} className={`inline-flex items-center gap-2 font-semibold text-[15px] md:text-base underline underline-offset-[6px] hover:no-underline ${className}`}>
-        <span>{children}</span> <ArrowRight className="w-4 h-4" aria-hidden="true" />
-    </Link>
-);
-
 const Home = () => {
     const servicesRef = useAutoScroll();
     const worksRef = useAutoScroll();
-    const wrap = 'max-w-[1280px] mx-auto px-5 md:px-10 lg:px-[72px]';
+    const wrap = 'wrap';
     const rowScroll = 'flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth scroll-pl-5 px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
     return (
@@ -95,27 +86,27 @@ const Home = () => {
             />
 
             {/* Hero: su smartphone il titolo sta sopra la foto, su desktop testo a sinistra e foto a destra */}
-            <section className="pt-24 md:pt-36 pb-4 md:pb-20 max-w-[1280px] mx-auto px-4 md:px-10 lg:px-[72px]">
-                <div className="grid grid-cols-1 md:grid-cols-12 md:gap-8 md:items-end">
-                    <figure className="row-start-1 col-start-1 md:col-start-8 md:col-span-5 md:row-span-2 m-0 flex flex-col gap-3">
+            <section className="wrap !px-4 md:!px-10 lg:!px-[72px] pt-24 md:pt-32 pb-4 md:pb-16">
+                <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-8">
+                    <figure className="row-start-1 col-start-1 md:col-start-8 md:col-span-5 md:row-span-4 m-0 flex flex-col gap-3">
                         <img
                             src={bagnoImg}
                             width={700}
                             height={976}
                             alt="Bagno ristrutturato da L.M. Impianti con doccia a filo pavimento e mobile sospeso"
-                            className="w-full h-[520px] md:h-auto md:aspect-[4/5] object-cover object-[center_60%] md:object-center"
+                            className="w-full h-[520px] md:h-auto md:aspect-[4/5] md:max-h-[calc(100svh-15.5rem)] md:min-h-[420px] object-cover object-[center_60%] md:object-center"
                             fetchPriority="high"
                             loading="eager"
                         />
                         <figcaption className="hidden md:block text-[13px] text-mute">Un nostro lavoro: bagno ristrutturato a Torino.</figcaption>
                     </figure>
-                    <div className="row-start-1 col-start-1 self-end z-10 bg-ivory border-t border-rule md:border-0 md:bg-transparent px-5 pt-[22px] pb-5 md:p-0 md:pb-2 md:col-span-7 flex flex-col gap-3 md:gap-8">
+                    <div className="row-start-1 col-start-1 self-end z-10 bg-ivory border-t border-rule md:border-0 md:bg-transparent px-5 pt-[22px] pb-5 md:p-0 md:col-span-7 md:row-start-2 flex flex-col gap-3 md:gap-8">
                         <Eyebrow>Termoidraulica · Torino<span className="hidden md:inline"> e provincia</span></Eyebrow>
                         <h1 className="font-serif font-normal text-[38px] md:text-[56px] lg:text-[80px] leading-none tracking-[-0.015em]">
                             Idraulico a Torino: sicurezza e tranquillità a portata di casa.
                         </h1>
                     </div>
-                    <div className="px-1 md:px-0 pt-4 md:pt-0 md:col-span-7 md:row-start-2 flex flex-col gap-[18px] md:gap-8">
+                    <div className="px-1 md:px-0 pt-4 md:pt-8 md:col-span-7 md:row-start-3 flex flex-col gap-[18px] md:gap-8">
                         <p className="text-base md:text-xl leading-relaxed text-mute max-w-[560px]">
                             Interventi rapidi a <strong className="text-primary font-semibold">Torino e provincia</strong>. Professionalità e soluzioni su misura per il tuo comfort.
                         </p>
@@ -233,22 +224,7 @@ const Home = () => {
             </section>
 
             {/* Chiamata finale */}
-            <section className="mt-[52px] md:mt-24 mx-5 md:mx-0 mb-12 md:mb-0 border border-primary md:border-0 md:bg-primary md:text-white">
-                <div className="p-5 md:py-24 max-w-[1280px] mx-auto md:px-10 lg:px-[72px] md:grid md:grid-cols-12 md:gap-8 md:items-end flex flex-col gap-3">
-                    <div className="md:col-span-7 flex flex-col gap-3 md:gap-5">
-                        <h2 className="font-serif font-normal text-[30px] md:text-5xl lg:text-[64px] leading-[1.03]">Hai un'emergenza o serve un preventivo?</h2>
-                        <p className="text-[15px] md:text-lg leading-relaxed text-mute md:text-slate-300">Contattaci subito per un sopralluogo o richiedi un preventivo online.</p>
-                    </div>
-                    <div className="mt-1 md:mt-0 grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-3 md:col-start-9 md:col-span-4">
-                        <a href={`tel:${COMPANY.phone}`} className="h-12 md:h-14 flex items-center justify-center gap-2 rounded-full bg-primary text-white md:bg-white md:text-primary text-[15px] md:text-base font-semibold hover:opacity-90 transition-opacity">
-                            <Phone className="w-4 h-4" aria-hidden="true" /> Chiama ora
-                        </a>
-                        <Link to="/preventivo" className="h-12 md:h-14 flex items-center justify-center rounded-full border border-primary md:border-slate-600 text-[15px] md:text-base font-semibold hover:bg-white md:hover:bg-white/10 transition-colors">
-                            <span className="md:hidden">Preventivo</span><span className="hidden md:inline">Richiedi preventivo</span>
-                        </Link>
-                    </div>
-                </div>
-            </section>
+            <CallBand />
         </div>
     );
 };
