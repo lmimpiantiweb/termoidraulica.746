@@ -1,4 +1,4 @@
-import { Phone, Mail, Clock, MapPin, ArrowRight } from 'lucide-react';
+import { Phone, Mail, Clock, MapPin, ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PageHeader } from '../components/ui';
@@ -17,7 +17,7 @@ const Contact = () => {
                 canonical="/contatti"
             />
             <PageHeader eyebrow="Contatti" title="Parliamo del tuo Progetto">
-                <p>Siamo a tua disposizione a Torino e provincia per preventivi o semplici consigli. Scegli il modo che preferisci per contattarci.</p>
+                <p>Siamo a tua disposizione a {COMPANY.areaText} per preventivi o semplici consigli. Scegli il modo che preferisci per contattarci.</p>
             </PageHeader>
 
             <div className="wrap pb-16 md:pb-24">
@@ -67,7 +67,14 @@ const Contact = () => {
                                 <dt className="text-[12px] tracking-[0.08em] uppercase font-semibold text-mute mb-1">Sede legale</dt>
                                 <dd className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 shrink-0 text-mute" aria-hidden="true" /><span>{COMPANY.legalAddress.street}<br />{COMPANY.legalAddress.postalCode} {COMPANY.legalAddress.city} ({COMPANY.legalAddress.province})</span></dd>
                             </div>
+                            <div className="py-3 border-t border-rule">
+                                <dt className="text-[12px] tracking-[0.08em] uppercase font-semibold text-mute mb-1">Zona servita</dt>
+                                <dd>{COMPANY.areaText} – <Link to="/zone-servite" className="font-semibold underline underline-offset-4 hover:no-underline">vedi le zone</Link></dd>
+                            </div>
                         </dl>
+                        <a href={COMPANY.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 hover:no-underline mt-auto">
+                            La nostra scheda su Google Maps <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </a>
                     </div>
 
                     {/* WhatsApp */}
@@ -81,6 +88,20 @@ const Contact = () => {
                             <WhatsAppIcon className="w-4 h-4" /> Chatta Ora
                         </a>
                     </div>
+                </div>
+
+                {/* Recensioni Google */}
+                <div className="card p-6 md:p-8 mt-2 md:mt-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div className="flex items-start gap-4">
+                        <Star className="w-6 h-6 shrink-0" aria-hidden="true" />
+                        <div>
+                            <h2 className="font-serif font-normal text-[30px] leading-tight mb-1">Sei già nostro cliente?</h2>
+                            <p className="text-mute text-[15px] leading-snug">Raccontaci com'è andata: la tua recensione su Google aiuta altre persone a sceglierci.</p>
+                        </div>
+                    </div>
+                    <a href={COMPANY.googleReview} target="_blank" rel="noopener noreferrer" className="btn btn-dark shrink-0">
+                        <Star className="w-4 h-4" aria-hidden="true" /> Lascia una recensione su Google
+                    </a>
                 </div>
             </div>
         </div>

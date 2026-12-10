@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Flame, Snowflake, Droplets, ArrowRight, Siren } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -17,7 +16,7 @@ const servizi = [
 const ZoneList = ({ title, items }: { title: string; items: string[] }) => (
     <div>
         <h3 className="text-[13px] tracking-[0.08em] uppercase font-semibold text-mute mb-3">{title}</h3>
-        <ul className="flex flex-col gap-2">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
             {items.map((z) => (
                 <li key={z} className="text-base">
                     <span aria-hidden="true">— </span>{z}
@@ -28,21 +27,19 @@ const ZoneList = ({ title, items }: { title: string; items: string[] }) => (
 );
 
 const Zones = () => {
-    // La mappa di Google si carica solo su richiesta: così non si impostano cookie di terze parti senza consenso.
-    const [showMap, setShowMap] = useState(false);
     const { quartieri, comuni } = SERVED_ZONES;
     const hasList = quartieri.length > 0 || comuni.length > 0;
 
     return (
         <div>
             <SEO
-                title="Zone servite a Torino | Idraulico L.M. Impianti"
-                description="Le zone di Torino in cui L.M. Impianti S.r.l.s. interviene a domicilio per pronto intervento idraulico, caldaie, climatizzatori e bagni."
+                title="Zone servite: Torino e dintorni | Idraulico L.M. Impianti"
+                description="Quartieri di Torino e comuni (Collegno, Grugliasco, Moncalieri, Rivoli, Chieri, Pinerolo…) in cui L.M. Impianti interviene a domicilio."
                 canonical={PATH}
                 structuredData={breadcrumb('Zone servite', PATH)}
             />
 
-            <PageHeader eyebrow="Zone servite" title="Zone servite a Torino">
+            <PageHeader eyebrow="Zone servite" title="Zone servite a Torino e dintorni">
                 <p>{COMPANY.legalName} non ha un negozio: lavoriamo a domicilio, direttamente a casa o in ufficio dai nostri clienti.</p>
             </PageHeader>
 
@@ -51,40 +48,30 @@ const Zones = () => {
                     <SectionTitle className="md:col-span-5">Dove interveniamo</SectionTitle>
                     <div className="md:col-start-7 md:col-span-6 flex flex-col gap-8">
                         <p className="text-mute text-base md:text-lg leading-relaxed">
-                            Interveniamo a <strong className="text-primary">Torino</strong>
-                            {hasList ? ' e nelle zone elencate qui sotto.' : '.'} Se non sei sicuro che la tua zona sia coperta, chiamaci al{' '}
+                            Interveniamo in tutti i quartieri di <strong className="text-primary">Torino</strong>
+                            {hasList ? ' e nei comuni elencati qui sotto.' : '.'} Se non sei sicuro che la tua zona sia coperta, chiamaci al{' '}
                             <a href={`tel:${COMPANY.phone}`} className="text-primary font-semibold underline underline-offset-4 whitespace-nowrap">{COMPANY.phoneDisplay}</a>.
                         </p>
                         {hasList && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div className="flex flex-col gap-10">
                                 {quartieri.length > 0 && <ZoneList title="Quartieri di Torino" items={quartieri} />}
-                                {comuni.length > 0 && <ZoneList title="Comuni vicini" items={comuni} />}
+                                {comuni.length > 0 && <ZoneList title="Comuni serviti" items={comuni} />}
                             </div>
                         )}
                     </div>
                 </section>
 
-                <section>
-                    <SectionTitle className="mb-6 md:mb-8">Mappa</SectionTitle>
-                    <div className="border border-rule bg-white aspect-[4/3] md:aspect-[16/9] flex items-center justify-center">
-                        {showMap ? (
-                            <iframe
-                                title="Mappa di Torino"
-                                src="https://maps.google.com/maps?q=Torino&z=12&output=embed"
-                                className="w-full h-full border-0"
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                            />
-                        ) : (
-                            <div className="text-center p-6">
-                                <MapPin className="w-8 h-8 mx-auto mb-4" aria-hidden="true" />
-                                <p className="text-mute mb-5 max-w-md">La mappa è fornita da Google Maps: caricandola, Google può impostare dei cookie.</p>
-                                <button type="button" onClick={() => setShowMap(true)} className="btn btn-dark">
-                                    Mostra la mappa
-                                </button>
-                            </div>
-                        )}
+                <section className="border border-rule bg-white p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                    <div className="flex items-start gap-4">
+                        <MapPin className="w-7 h-7 shrink-0" aria-hidden="true" />
+                        <div>
+                            <SectionTitle className="!text-[28px] md:!text-4xl mb-2">Ci trovi su Google Maps</SectionTitle>
+                            <p className="text-mute text-base md:text-lg">Sulla nostra scheda trovi orari, zona servita e le recensioni dei clienti.</p>
+                        </div>
                     </div>
+                    <a href={COMPANY.googleMaps} target="_blank" rel="noopener noreferrer" className="btn btn-dark shrink-0">
+                        Apri in Google Maps <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
                 </section>
 
                 <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
@@ -101,7 +88,7 @@ const Zones = () => {
                     </div>
                 </section>
             </div>
-            <CallBand title="Ti serve un idraulico a Torino?" text={`Siamo operativi ${OPENING_HOURS_TEXT}.`} />
+            <CallBand title="Ti serve un idraulico a Torino o dintorni?" text={`Siamo operativi ${OPENING_HOURS_TEXT}.`} />
         </div>
     );
 };
