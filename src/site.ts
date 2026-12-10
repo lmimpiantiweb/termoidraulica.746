@@ -21,6 +21,11 @@ export const COMPANY = {
         country: 'IT',
     },
     areaServed: 'Torino',
+    // Dicitura unica della zona servita, usata nei testi del sito.
+    areaText: 'Torino e dintorni',
+    // Scheda Google Business: link stabile (cid) e link per lasciare una recensione.
+    googleMaps: 'https://maps.google.com/?cid=16863910154821959586',
+    googleReview: 'https://g.page/r/CaL_Q97vpAjqECE/review',
     linkedin: 'https://www.linkedin.com/in/marco-laviano-89953232/',
     ogImage: `${SITE_URL}/og-image.jpg`,
     logo: `${SITE_URL}/logo-512.png`,
@@ -31,10 +36,30 @@ export const OPENING_HOURS = [
     { days: ['Saturday'], opens: '08:00', closes: '13:00' },
 ];
 
-// Area servita nei dati strutturati: Torino e provincia (Città metropolitana di Torino).
+// Zone servite: quartieri di Torino e comuni serviti, mostrati nella pagina /zone-servite e in home.
+export const SERVED_ZONES: { quartieri: string[]; comuni: string[] } = {
+    quartieri: [
+        'Centro', 'Crocetta', 'San Salvario', 'Borgo Po', 'Cavoretto',
+        'San Donato', 'Campidoglio', 'Cit Turin', 'Parella', 'Pozzo Strada',
+        'Cenisia', 'San Paolo', 'Borgata Lesna', 'Santa Rita', 'Mirafiori Nord',
+        'Mirafiori Sud', 'Lingotto', 'Nizza Millefonti', 'Filadelfia',
+        'Madonna di Campagna', 'Lucento', 'Vallette', 'Borgo Vittoria',
+        'Barriera di Milano', 'Rebaudengo', 'Falchera', 'Regio Parco', 'Barca',
+        'Bertolla', 'Aurora', 'Vanchiglia', 'Vanchiglietta', 'Madonna del Pilone', 'Sassi',
+    ],
+    // Comuni medio-grandi della cintura e oltre (niente paesi molto piccoli).
+    comuni: [
+        'Collegno', 'Grugliasco', 'Venaria Reale', 'Settimo Torinese', 'San Mauro Torinese',
+        'Borgaro Torinese', 'Moncalieri', 'Nichelino', 'Beinasco', 'Rivoli',
+        'Orbassano', 'Rivalta di Torino', 'Piossasco', 'Leinì', 'Chieri',
+        'Chivasso', 'Carmagnola', 'Pinerolo', 'Giaveno', 'Ivrea', 'Alba',
+    ],
+};
+
+// Area servita nei dati strutturati: Torino e i comuni elencati sopra.
 export const AREA_SERVED_SCHEMA = [
     { '@type': 'City', name: 'Torino' },
-    { '@type': 'AdministrativeArea', name: 'Città metropolitana di Torino' },
+    ...SERVED_ZONES.comuni.map((name) => ({ '@type': 'City', name })),
 ];
 
 // Dati strutturati (schema.org) dell'attività: un unico blocco, usato in home.
@@ -63,7 +88,7 @@ export const businessStructuredData = {
         addressRegion: COMPANY.legalAddress.province,
         addressCountry: COMPANY.legalAddress.country,
     },
-    // Area servita: Torino e provincia.
+    // Area servita: Torino e dintorni.
     areaServed: AREA_SERVED_SCHEMA,
     openingHoursSpecification: OPENING_HOURS.map((h) => ({
         '@type': 'OpeningHoursSpecification',
@@ -71,14 +96,8 @@ export const businessStructuredData = {
         opens: h.opens,
         closes: h.closes,
     })),
-    sameAs: [COMPANY.linkedin],
-};
-
-// Zone servite: quartieri di Torino e comuni vicini, mostrati nella pagina /zone-servite.
-// TODO (Luca): inserire l'elenco reale. Finché le liste sono vuote la pagina mostra solo "Torino".
-export const SERVED_ZONES: { quartieri: string[]; comuni: string[] } = {
-    quartieri: [],
-    comuni: [],
+    hasMap: COMPANY.googleMaps,
+    sameAs: [COMPANY.googleMaps],
 };
 
 // Orari in forma leggibile, usati nei testi delle pagine.

@@ -14,13 +14,13 @@ const Footer = () => {
                         <span className="font-serif text-[26px] leading-none">L.M. Impianti</span>
                     </div>
                     <p className="text-[15px] leading-relaxed text-mute mb-5">
-                        Soluzioni professionali per il tuo comfort domestico. Operiamo a Torino e dintorni. Impianti idraulici, riscaldamento e ristrutturazioni "chiavi in mano".
+                        Soluzioni professionali per il tuo comfort domestico. Operiamo a {COMPANY.areaText}. Impianti idraulici, riscaldamento e ristrutturazioni "chiavi in mano".
                     </p>
                     <div className="flex gap-3">
                         <a href="https://www.linkedin.com/in/marco-laviano-89953232/" aria-label="Profilo LinkedIn" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-rule flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-colors">
                             <Linkedin className="w-5 h-5" aria-hidden="true" />
                         </a>
-                        <a href="https://www.google.com/maps/place/Via+Frassineto,+42,+10139+Torino+TO/@45.0692714,7.6374502,615m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47886cef0491f3a7:0xeb0c9ecab869c1be!8m2!3d45.0692714!4d7.6400251!16s%2Fg%2F11bw4n41_y?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D" aria-label="Apri su Google Maps" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-rule flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-colors">
+                        <a href={COMPANY.googleMaps} aria-label="La nostra scheda su Google Maps" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-rule flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-colors">
                             <MapPin className="w-5 h-5" aria-hidden="true" />
                         </a>
                         <a href="https://wa.me/393398321087" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-rule flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-colors">

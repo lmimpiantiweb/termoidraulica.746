@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Clock, Droplets, Flame, Snowflake, Wrench, ShieldAlert, ArrowRight, MapPin } from 'lucide-react';
 import SEO from '../components/SEO';
 import { PageHeader, SectionTitle, CallBand } from '../components/ui';
-import { COMPANY, OPENING_HOURS, OPENING_HOURS_TEXT, SITE_URL, breadcrumb, businessRef } from '../site';
+import { AREA_SERVED_SCHEMA, COMPANY, OPENING_HOURS, OPENING_HOURS_TEXT, SITE_URL, breadcrumb, businessRef } from '../site';
 
 const PATH = '/pronto-intervento-idraulico-torino';
 
@@ -36,7 +36,7 @@ const faq = [
     },
     {
         q: 'In quali zone intervenite?',
-        a: 'Lavoriamo a domicilio a Torino. Trovi l\'elenco delle zone nella pagina Zone servite.',
+        a: 'Lavoriamo a domicilio a Torino e dintorni. Trovi l\'elenco dei quartieri e dei comuni nella pagina Zone servite.',
     },
     {
         q: 'Quanto costa un intervento urgente?',
@@ -61,7 +61,7 @@ const structuredData = [
         serviceType: 'Pronto intervento idraulico',
         url: `${SITE_URL}${PATH}`,
         provider: { ...businessRef, '@type': 'Plumber', name: COMPANY.brand, telephone: COMPANY.phone },
-        areaServed: { '@type': 'City', name: COMPANY.areaServed },
+        areaServed: AREA_SERVED_SCHEMA,
         hoursAvailable: OPENING_HOURS.map((h) => ({
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: h.days,
@@ -103,7 +103,7 @@ const Emergency = () => {
                     </a>
                 </>}
             >
-                <p>Una perdita, la caldaia in blocco, il bagno fuori uso? Chiama {COMPANY.legalName}: interveniamo a domicilio a Torino negli orari di apertura.</p>
+                <p>Una perdita, la caldaia in blocco, il bagno fuori uso? Chiama {COMPANY.legalName}: interveniamo a domicilio a {COMPANY.areaText} negli orari di apertura.</p>
                 <p className="mt-4 inline-flex items-center gap-2 text-primary text-base font-semibold">
                     <Clock className="w-5 h-5" aria-hidden="true" />
                     Lun–Ven 8:00–18:00 · Sab 8:00–13:00

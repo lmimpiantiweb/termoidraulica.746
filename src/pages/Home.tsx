@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, Phone, Star } from 'lucide-react';
 import { Eyebrow, TextLink, CallBand } from '../components/ui';
 import { Link } from 'react-router-dom';
 import bagnoImg from '../assets/ristrutturazione-bagno-doccia-filo-mobile-sospeso.webp';
@@ -101,20 +101,20 @@ const Home = () => {
                         {/* Su smartphone, accanto alla foto: informazioni rapide */}
                         <dl className="md:hidden flex-1 flex flex-col justify-between border-y border-rule">
                             <Fact label="Orari">Lun–Ven 8–18<br />Sab 8–13</Fact>
-                            <Fact label="Zona" className="border-t border-rule">Torino e provincia</Fact>
+                            <Fact label="Zona" className="border-t border-rule">{COMPANY.areaText}</Fact>
                             <Fact label="Preventivo" className="border-t border-rule">Gratuito, senza impegno</Fact>
                         </dl>
                         <figcaption className="hidden md:block text-[13px] text-mute">Un nostro lavoro: bagno ristrutturato a Torino.</figcaption>
                     </figure>
                     <div className="row-start-1 col-start-1 px-1 pt-2 md:p-0 md:col-span-7 md:row-start-2 flex flex-col gap-3 md:gap-8">
-                        <Eyebrow>Termoidraulica · Torino<span className="hidden md:inline"> e provincia</span></Eyebrow>
+                        <Eyebrow>Termoidraulica · Torino<span className="hidden md:inline"> e dintorni</span></Eyebrow>
                         <h1 className="font-serif font-normal text-[38px] md:text-[56px] lg:text-[80px] leading-none tracking-[-0.015em]">
                             Idraulico a Torino: pronto intervento, caldaie e bagni
                         </h1>
                     </div>
                     <div className="px-1 md:px-0 pt-4 md:pt-8 md:col-span-7 md:row-start-3 flex flex-col gap-[18px] md:gap-8">
                         <p className="text-base md:text-xl leading-relaxed text-mute max-w-[560px]">
-                            Termoidraulica e ristrutturazione bagni a domicilio, a <strong className="text-primary font-semibold">Torino e provincia</strong>. Professionalità e soluzioni su misura per il tuo comfort.
+                            Termoidraulica e ristrutturazione bagni a domicilio, a <strong className="text-primary font-semibold">{COMPANY.areaText}</strong>. Professionalità e soluzioni su misura per il tuo comfort.
                         </p>
                         <div className="grid grid-cols-2 gap-2 md:flex md:items-center md:gap-7">
                             <a href={`tel:${COMPANY.phone}`} className="h-[50px] md:h-auto md:px-7 md:py-[18px] flex items-center justify-center gap-2 bg-primary text-white rounded-full text-[15px] md:text-base font-semibold hover:bg-slate-800 transition-colors">
@@ -131,7 +131,7 @@ const Home = () => {
             </section>
             <dl className={`hidden md:grid grid-cols-3 gap-8 ${wrap}`}>
                 <FactWide label="Orari">Lun–Ven 8–18 · Sab 8–13</FactWide>
-                <FactWide label="Zona">Torino e provincia</FactWide>
+                <FactWide label="Zona">{COMPANY.areaText}</FactWide>
                 <FactWide label="Preventivo">Gratuito e senza impegno</FactWide>
             </dl>
 
@@ -208,7 +208,12 @@ const Home = () => {
                     <div className="mt-1 md:mt-0 bg-primary text-slate-200 p-5 md:bg-transparent md:text-mute md:p-0 md:col-span-5 md:row-start-2 flex flex-col gap-2.5 md:gap-6 text-[15px] md:text-[17px] leading-relaxed">
                         <p>Offriamo soluzioni impiantistiche di alta qualità, progettate per soddisfare le esigenze specifiche dei nostri clienti. La nostra esperienza garantisce affidabilità e professionalità in ogni progetto.</p>
                         <p>La dedizione di <strong className="text-white md:text-primary font-semibold">Marco Laviano</strong> e del suo team assicura un servizio che unisce competenza tecnica e attenzione ai dettagli.</p>
-                        <TextLink to="/contatti" className="text-white md:text-primary">Parla con noi</TextLink>
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                            <TextLink to="/contatti" className="text-white md:text-primary">Parla con noi</TextLink>
+                            <a href={COMPANY.googleReview} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[15px] md:text-base underline underline-offset-[6px] hover:no-underline text-white md:text-primary">
+                                <Star className="w-4 h-4" aria-hidden="true" /> <span>Lascia una recensione su Google</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
