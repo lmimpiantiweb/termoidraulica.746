@@ -40,7 +40,7 @@ const Zones = () => {
             />
 
             <PageHeader eyebrow="Zone servite" title="Zone servite a Torino e dintorni">
-                <p>{COMPANY.legalName} non ha un negozio: lavoriamo a domicilio, direttamente a casa o in ufficio dai nostri clienti.</p>
+                <p>{COMPANY.legalName} offre un servizio completamente a domicilio: i nostri tecnici intervengono direttamente a casa o in ufficio, senza spostamenti da parte tua, portando con sé attrezzatura e materiali per risolvere il problema sul posto.</p>
             </PageHeader>
 
             <div className="wrap space-y-16 md:space-y-24">
