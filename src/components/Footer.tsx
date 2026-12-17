@@ -75,8 +75,11 @@ const Footer = () => {
             <div className="wrap mt-12 md:mt-14"><div className="pt-6 border-t border-rule text-[13px] text-mute">
                 <p>
                     &copy; {new Date().getFullYear()} {COMPANY.legalName}
-                    {COMPANY.vatId && <> – P.IVA {COMPANY.vatId}</>}
+                    {COMPANY.soleShareholder && <> (società a socio unico)</>}
                     {' '}– Sede legale: {COMPANY.legalAddress.street}, {COMPANY.legalAddress.postalCode} {COMPANY.legalAddress.city} ({COMPANY.legalAddress.province}). Tutti i diritti riservati.
+                </p>
+                <p className="mt-1">
+                    P.IVA e C.F. {COMPANY.vatId} – REA {COMPANY.rea} – Capitale sociale € {COMPANY.shareCapital} i.v. – PEC: <a href={`mailto:${COMPANY.pec}`} className="hover:underline underline-offset-4 break-all">{COMPANY.pec}</a>
                 </p>
             </div></div>
         </footer>

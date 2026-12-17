@@ -10,6 +10,11 @@ export const COMPANY = {
     registeredName: 'L.M. IMPIANTI SRLS',
     // Partita IVA (coincide con il codice fiscale della società).
     vatId: '13004560010',
+    // Dati della visura camerale (Registro Imprese di Torino), da indicare sul sito (art. 2250 c.c.).
+    rea: 'TO-1331984',
+    soleShareholder: true, // società a socio unico
+    shareCapital: '400,00', // euro, interamente versato
+    pec: 'lmimpiantisrls@arubapec.it',
     phone: '+393398321087',
     phoneDisplay: '+39 339 832 1087',
     email: 'lm.impianti.web@gmail.com',
